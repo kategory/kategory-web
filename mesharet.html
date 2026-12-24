@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="de">
+   <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Mesharet (משרת) - Open-Source Power-Diktat und KI-Textverarbeitung für Windows 11 und Linux (Wayland/GNOME) in modernem C++23.">
+      <link rel="icon" href="/favicon.ico" sizes="32x32">
+      <link rel="icon" href="/kategory.svg" type="image/svg+xml">
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+      <title>Mesharet | Open-Source Power-Diktat – Kategory</title>
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link href="/kategory.css" rel="stylesheet">
+   </head>
+   <body>
+      <header class="fixed-logo-container">
+         <a href="/index.html">
+            <img class="kategory-logo-fixed" src="/kategory.svg" alt="kategory logo">
+         </a>
+      </header>
+      <div id="menu-container"></div>
+
+      <main class="content-wrapper">
+         <section id="mesharet-hero" class="kategory-hero section-light">
+            <div class="container">
+               <div class="row justify-content-center">
+                  <div class="col-lg-10 col-xl-9">
+                     <p class="kategory-kicker mb-2">Open Source · Freie Software (GPLv3)</p>
+                     <h1 class="display-4 fw-bold mb-2">Mesharet <span class="mesharet-hebrew" lang="he" dir="rtl">משרת</span></h1>
+                     <p class="fs-4 mb-3">Sprechen statt tippen – im Power-Mode direkt an der Cursor-Position.</p>
+                     <div class="kategory-rule"></div>
+
+                     <p class="fs-5">Mit <code>Strg + Shift + H</code> wacht Mesharet unauffällig aus dem System-Tray auf. Sie sprechen frei in jede beliebige Anwendung – E-Mail, Tabellenkalkulation, Chat, Editor oder Terminal – und ein Druck auf <code>Leertaste</code>, <code>Enter</code> oder <code>Tab</code> fügt den präzise transkribierten und auf Wunsch redigierten Text direkt ein.</p>
+
+                     <p class="fs-6 text-muted mt-3"><strong>Zum Namen:</strong> Im Hebräischen bezeichnet <em>Mesharet</em> (<span lang="he" dir="rtl">משרת</span>) einen persönlichen Assistenten, Butler oder die verlässliche „rechte Hand“ – frei und auf Augenhöhe, anders als das Wort für Diener. Aus derselben Sprachwurzel stammt übrigens das moderne hebräische Wort für Computer-Server (<em>Sharat</em>).</p>
+
+                     <div class="d-flex flex-wrap gap-2 mt-4 mb-4">
+                        <span class="kategory-badge">Windows 11 &amp; Linux (Wayland/GNOME)</span>
+                        <span class="kategory-badge">Mistral Voxtral + LLM</span>
+                        <span class="kategory-badge">Audio ausschließlich im RAM</span>
+                        <span class="kategory-badge kategory-badge-accent">Open Source · GPL-3.0+</span>
+                     </div>
+
+                     <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="https://github.com/kategory/mesharet" target="_blank" rel="noopener noreferrer" class="btn kategory-btn-primary">Auf GitHub ansehen</a>
+                        <a href="#architektur" class="btn kategory-btn">Architektur &amp; Technik</a>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </section>
+
+         <section id="workflow" class="kategory-section section-tinted">
+            <div class="container">
+               <div class="row justify-content-center">
+                  <div class="col-lg-10 col-xl-9">
+                     <p class="kategory-kicker mb-2">Alltagsfluss</p>
+                     <h2 class="display-5 fw-bold mb-4">Das 2-Stufen-Modell: Sprechen, tippen und navigieren ohne Bruch</h2>
+                     <p class="fs-5 mb-4">Viele Diktierprogramme kapern Tastatur oder Fokus und stolpern, sobald man zwischendurch tippt oder in eine andere Zelle klickt. Mesharet trennt strikt zwischen Ruhezustand und aktivem Diktat:</p>
+
+                     <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                           <div class="kategory-card kategory-card-gray-top">
+                              <p class="kategory-step-num mb-2">Stufe 0 · Idle</p>
+                              <h3 class="h4 fw-bold mb-2">Völlig unsichtbar im Hintergrund</h3>
+                              <p class="mb-0">Im Ruhezustand sitzt Mesharet still im System-Tray (bzw. in der GNOME-Leiste). Weder Mikrofon noch Tastatur-Hooks sind aktiv – Ihr System verhält sich zu 100&nbsp;% normal.</p>
+                           </div>
+                        </div>
+                        <div class="col-md-6">
+                           <div class="kategory-card kategory-card-accent-top">
+                              <p class="kategory-step-num mb-2">Stufe 1 · Aktiv (Strg + Shift + H)</p>
+                              <h3 class="h4 fw-bold mb-2">Mini-HUD ohne Fokusverlust</h3>
+                              <p class="mb-0">Ein frei verschiebbares Mini-HUD zeigt live den Status, stiehlt Ihrer Anwendung aber niemals den Fokus. Ein Druck auf <code>Esc</code> beendet den Modus sofort.</p>
+                           </div>
+                        </div>
+                     </div>
+
+                     <div class="kategory-card mb-4">
+                        <h3 class="h5 fw-bold mb-3">Live-Status &amp; flüssiges Pipelining</h3>
+                        <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+                           <span class="mesharet-hud-pill">Mic</span>
+                           <span>Keine Sprache gepuffert – <strong>alle Tasten gehen 1:1 durch</strong>, Sie tippen ganz normal weiter.</span>
+                        </div>
+                        <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+                           <span class="mesharet-hud-pill mesharet-hud-orange">Speech</span>
+                           <span>Sprache im RAM erkannt – <code>Space</code>, <code>Enter</code>, <code>Tab</code> oder Pfeiltasten lösen den Versand aus und reichen den Tastendruck sauber weiter (ideal auch für Excel/Calc). <code>Backspace</code> verwirft Versprecher sofort.</span>
+                        </div>
+                        <div class="d-flex flex-wrap gap-3 align-items-center">
+                           <span class="mesharet-hud-pill mesharet-hud-blue">AI...</span>
+                           <span>Die KI arbeitet im Hintergrund – Sie können <strong>sofort den nächsten Satz weitersprechen</strong>. Wechseln Sie versehentlich das Fenster, rettet das Sicherheitsnetz den Text automatisch in die Zwischenablage.</span>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </section>
+
+         <section id="modi" class="kategory-section section-light">
+            <div class="container">
+               <div class="row justify-content-center">
+                  <div class="col-lg-10 col-xl-9">
+                     <p class="kategory-kicker mb-2">KI-Modi &amp; Steuerung</p>
+                     <h2 class="display-5 fw-bold mb-4">Vier Modi auf Knopfdruck – plus Kontext per Stimme</h2>
+                     <p class="fs-5 mb-4">Mesharet kombiniert Mistrals <strong>Voxtral-Spracherkennung</strong> mit einem nachgeschalteten Sprachmodell. Zwischen den vier Modi wechseln Sie jederzeit im laufenden Satz:</p>
+
+                     <div class="row g-4">
+                        <div class="col-md-6">
+                           <div class="kategory-card kategory-card-gray-top">
+                              <p class="kategory-step-num mb-1">Modus V · Verbatim</p>
+                              <h3 class="h5 fw-bold mb-2">Rohtranskription ohne Eingriff</h3>
+                              <p class="mb-0">Maximale Geschwindigkeit, reines Speech-to-Text ohne nachgeschaltete Redaktion – genau das, was gesprochen wurde.</p>
+                           </div>
+                        </div>
+                        <div class="col-md-6">
+                           <div class="kategory-card kategory-card-accent-top">
+                              <p class="kategory-step-num mb-1">Modus C · Copy Edit (Standard)</p>
+                              <h3 class="h5 fw-bold mb-2">Sauberer Alltagstext im eigenen Ton</h3>
+                              <p class="mb-0">Korrigiert Rechtschreibung, Zeichensetzung, Grammatik und Füllwörter, ohne Ihren natürlichen Stil oder Ihre Ansprache zu verbiegen.</p>
+                           </div>
+                        </div>
+                        <div class="col-md-6">
+                           <div class="kategory-card kategory-card-blue-top">
+                              <p class="kategory-step-num mb-1">Modus E · Editorial</p>
+                              <h3 class="h5 fw-bold mb-2">Redaktion &amp; Regieanweisungen</h3>
+                              <p class="mb-0">Umformulieren, Strukturieren und gesprochene Meta-Anweisungen direkt im Diktat – etwa <em>„Schreib das als kurze Mail an Max, wir duzen uns…“</em> oder gezielte Fakten-Ergänzungen.</p>
+                           </div>
+                        </div>
+                        <div class="col-md-6">
+                           <div class="kategory-card kategory-card-gray-top">
+                              <p class="kategory-step-num mb-1">Modus T · Command Line</p>
+                              <h3 class="h5 fw-bold mb-2">Gesprochene Bash-Metasprache</h3>
+                              <p class="mb-0">Übersetzt gesprochene Hinweise wie <code>camel case</code>, <code>dash dash</code> oder <code>slash</code> in präzise Linux-Bash-Befehle – und hält <code>Enter</code> bewusst zurück, damit Sie vor dem Ausführen prüfen können.</p>
+                           </div>
+                        </div>
+                     </div>
+
+                     <div class="kategory-card mt-4">
+                        <p class="kategory-step-num mb-1">Besonderheit · Ctx</p>
+                        <h3 class="h5 fw-bold mb-2">Prompt Amendment per Stimme – mitten im Diktat</h3>
+                        <p class="mb-0">Über die Taste <code>Ctx</code> am Mini-HUD sprechen Sie jederzeit dauerhafte Kontextregeln ein (z.&nbsp;B. Fachbegriffe, Schreibweisen oder Tonfall). Mesharet verdichtet Ihre Anweisung automatisch zu prägnanten Stichpunkten und wendet sie in den Modi <code>C</code>, <code>E</code> und <code>T</code> an – während Ihr laufender Diktatpuffer sicher erhalten bleibt.</p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </section>
+
+         <section id="architektur" class="kategory-section section-tinted">
+            <div class="container">
+               <div class="row justify-content-center">
+                  <div class="col-lg-10 col-xl-9">
+                     <p class="kategory-kicker mb-2">Unter der Haube</p>
+                     <h2 class="display-5 fw-bold mb-4">Architektur &amp; Privacy by Design</h2>
+
+                     <div class="row g-4 mb-5">
+                        <div class="col-md-6">
+                           <div class="kategory-card kategory-card-blue-top">
+                              <h3 class="h5 fw-bold mb-3">Modernes C++23 &amp; saubere Plattform-Trennung</h3>
+                              <ul class="mb-0 ps-3">
+                                 <li class="mb-2"><strong><code>mesharetCore</code>:</strong> 100&nbsp;% plattformunabhängige Geschäftslogik in modernem <strong>C++23</strong>.</li>
+                                 <li class="mb-2"><strong>Native Adapter:</strong> Minimalistische OS-Schnittstellen für <strong>Windows 11 (Win32)</strong> sowie <strong>Linux (Wayland / GNOME Shell Extension mit <code>evdev</code>/<code>uinput</code>)</strong> bei identischem Bedienverhalten.</li>
+                                 <li><strong><code>mesharet-cli</code>:</strong> Eigenständiges Kommandozeilen-Werkzeug für Skripte, Tests und direkten Vergleich von Roh-Transkript und LLM-Ausgabe.</li>
+                              </ul>
+                           </div>
+                        </div>
+                        <div class="col-md-6">
+                           <div class="kategory-card kategory-card-accent-top">
+                              <h3 class="h5 fw-bold mb-3">Datensparsam &amp; deterministisch</h3>
+                              <ul class="mb-0 ps-3">
+                                 <li class="mb-2"><strong>Audio nur im RAM:</strong> 16-kHz-Mono-Aufnahme inkl. ~450&nbsp;ms Pre-Roll-Ringpuffer (damit keine Anfangssilben verloren gehen) – es werden niemals Audiodateien auf die Festplatte geschrieben.</li>
+                                 <li class="mb-2"><strong>Kein Screen-Scraping:</strong> Mesharet liest weder fremde Fenster noch Text rund um den Cursor aus; Leerzeichen-Verhalten ist vollständig deterministisch.</li>
+                                 <li><strong>Eigener API-Key:</strong> Direkte Kommunikation mit Mistral AI ohne Zwischenserver; Quellcode vollständig offen unter <strong>GPL-3.0-or-later</strong>.</li>
+                              </ul>
+                           </div>
+                        </div>
+                     </div>
+
+                     <div class="kategory-cta-panel">
+                        <div class="row align-items-center g-4">
+                           <div class="col-md-7">
+                              <p class="kategory-kicker mb-1">Open Source entdecken</p>
+                              <h3 class="h4 fw-bold mb-2">Quellcode, Handbuch &amp; Releases auf GitHub</h3>
+                              <p class="mb-0">Das vollständige Repository inklusive Build-Anleitung, Benutzerhandbuch und CMake-Presets finden Sie öffentlich auf GitHub.</p>
+                           </div>
+                           <div class="col-md-5 text-md-end">
+                              <a href="https://github.com/kategory/mesharet" target="_blank" rel="noopener noreferrer" class="btn kategory-btn-primary">github.com/kategory/mesharet</a>
+                           </div>
+                        </div>
+                     </div>
+
+                     <div class="mt-4 pt-3 border-top border-dark-gray d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                        <p class="mb-0 fs-5">Sie möchten keine Live-Diktate am Cursor, sondern <strong>mehrstündige Gespräche und Interviews</strong> kapitelweise prüfbar zu fertigen Word-Berichten verarbeiten?</p>
+                        <a href="/index.html" class="btn kategory-btn flex-shrink-0">Sunshine entdecken →</a>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </section>
+      </main>
+
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+      <script src="/menu.js"></script>
+   </body>
+</html>
